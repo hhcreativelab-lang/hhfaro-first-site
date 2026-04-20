@@ -3,40 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="HH FARO — агентство недвижимости в Эквадоре. Покупка, ВНЖ, релокация под ключ для русскоязычных инвесторов." />
-  <title>HH FARO — Недвижимость в Эквадоре</title>
+  <title>Купить недвижимость в Эквадоре — сделки без рисков и переезд | HH FARO</title>
+  <meta name="description" content="Подбор объектов от $100 000, сопровождение сделки, легализация, ВНЖ в Эквадоре. Команда HH FARO." />
+  <meta property="og:title" content="HH FARO — недвижимость в Эквадоре" />
+  <meta property="og:description" content="Подбор объектов от $100 000, сопровождение сделки, легализация, ВНЖ в Эквадоре." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0B0820" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
       --bg: #0B0820;
-      --bg-soft: #15102E;
-      --accent: #9560E8;
-      --accent-soft: rgba(149, 96, 232, 0.18);
+      --bg-soft: #15102B;
+      --bg-card: rgba(21, 16, 43, 0.6);
+      --violet: #9560E8;
+      --violet-soft: rgba(149, 96, 232, 0.16);
       --gold: #E8C789;
-      --gold-soft: rgba(232, 199, 137, 0.16);
+      --gold-soft: rgba(232, 199, 137, 0.14);
       --text: #F5F3FF;
-      --muted: #A8A0C9;
-      --card-bg: rgba(255, 255, 255, 0.03);
-      --card-border: rgba(149, 96, 232, 0.35);
-      --card-border-hover: rgba(232, 199, 137, 0.7);
+      --text-dim: #A8A0C9;
+      --line: rgba(149, 96, 232, 0.15);
+      --line-strong: rgba(149, 96, 232, 0.35);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
@@ -45,499 +43,1155 @@
       overflow-x: hidden;
     }
 
-    h1, h2, h3 {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+    h1, h2, h3, h4 {
+      font-family: 'Fraunces', 'Times New Roman', serif;
+      font-weight: 400;
       line-height: 1.15;
+      letter-spacing: -0.02em;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-      transition: color 0.3s ease;
-    }
+    h1 { font-size: clamp(3rem, 8vw, 6rem); letter-spacing: -0.03em; }
+    h2 { font-size: clamp(2rem, 4vw, 3rem); }
+    h3 { font-size: 1.5rem; font-weight: 500; }
+    h4 { font-size: 1.125rem; font-weight: 500; color: var(--gold); }
 
-    .container {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
+    p { color: var(--text-dim); }
 
-    /* ===== HEADER ===== */
-    .site-header {
-      position: absolute;
+    a { color: inherit; text-decoration: none; transition: color 0.3s ease; }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    .muted { color: var(--text-dim); }
+
+    /* ===== NAV ===== */
+    .nav {
+      position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      z-index: 10;
-      padding: 24px 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(11, 8, 32, 0.7);
+      border-bottom: 1px solid var(--line);
+      transition: background 0.3s ease;
     }
-
-    .nav {
+    .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      height: 72px;
+      gap: 24px;
     }
-
     .logo {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 700;
-      font-size: 18px;
-      letter-spacing: 0.08em;
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      font-size: 20px;
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
     }
-
     .logo-dot {
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 14px var(--accent);
+      background: var(--violet);
+      box-shadow: 0 0 14px var(--violet);
     }
-
     .nav-links {
       display: flex;
-      gap: 32px;
+      gap: 28px;
       font-size: 14px;
-      color: var(--muted);
+      color: var(--text-dim);
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+    .nav-phone:hover {
+      border-color: var(--gold);
+      color: var(--gold);
     }
 
-    .nav-links a:hover {
-      color: var(--gold);
+    .burger {
+      display: none;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      cursor: pointer;
+      position: relative;
+    }
+    .burger span {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      height: 1.5px;
+      background: var(--text);
+      transition: all 0.3s ease;
+    }
+    .burger span:nth-child(1) { top: 16px; }
+    .burger span:nth-child(2) { top: 21px; }
+    .burger span:nth-child(3) { top: 26px; }
+    .burger.open span:nth-child(1) { top: 21px; transform: rotate(45deg); }
+    .burger.open span:nth-child(2) { opacity: 0; }
+    .burger.open span:nth-child(3) { top: 21px; transform: rotate(-45deg); }
+
+    .mobile-menu {
+      position: fixed;
+      top: 72px;
+      left: 0;
+      right: 0;
+      background: rgba(11, 8, 32, 0.98);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      padding: 16px 24px 32px;
+      transform: translateY(-120%);
+      transition: transform 0.35s ease;
+      z-index: 99;
+    }
+    .mobile-menu.open { transform: translateY(0); }
+    .mobile-menu a {
+      display: block;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--text);
+      font-size: 16px;
+    }
+    .mobile-menu .nav-phone {
+      margin-top: 20px;
+      justify-content: center;
+      display: flex;
     }
 
     /* ===== HERO ===== */
     .hero {
       position: relative;
       min-height: 100vh;
+      padding: 120px 0 60px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 120px 0 80px;
       overflow: hidden;
+      background:
+        radial-gradient(1200px 700px at 20% 10%, rgba(149, 96, 232, 0.2), transparent 60%),
+        radial-gradient(900px 500px at 90% 90%, rgba(232, 199, 137, 0.08), transparent 60%),
+        linear-gradient(180deg, #0B0820 0%, #050310 100%);
     }
-
-    .hero::before,
-    .hero::after {
+    .hero::before {
       content: '';
       position: absolute;
-      border-radius: 50%;
-      filter: blur(80px);
+      inset: 0;
+      background: conic-gradient(from 0deg at 50% 50%, rgba(149, 96, 232, 0.06), rgba(232, 199, 137, 0.04), rgba(149, 96, 232, 0.06));
+      animation: spin 30s linear infinite;
+      filter: blur(60px);
       pointer-events: none;
-      z-index: 0;
     }
-
-    .hero::before {
-      width: 700px;
-      height: 700px;
-      background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
-      top: -200px;
-      left: -150px;
-    }
-
-    .hero::after {
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, var(--gold-soft) 0%, transparent 70%);
-      bottom: -150px;
-      right: -100px;
-    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     .hero-inner {
       position: relative;
       z-index: 1;
-      max-width: 880px;
-      padding: 0 24px;
+      width: 100%;
+      text-align: center;
     }
-
-    .hero-mini {
-      display: inline-block;
-      font-size: 14px;
-      color: var(--muted);
-      padding: 8px 18px;
-      border: 1px solid rgba(232, 199, 137, 0.3);
-      border-radius: 999px;
-      margin-bottom: 32px;
-      background: rgba(232, 199, 137, 0.05);
-    }
-
     .hero h1 {
-      font-size: clamp(52px, 10vw, 128px);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      margin-bottom: 20px;
-      background: linear-gradient(135deg, #F5F3FF 0%, #C9B8FF 50%, var(--gold) 100%);
+      background: linear-gradient(135deg, #F5F3FF 0%, #C9B8FF 55%, var(--gold) 100%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
       color: transparent;
+      margin-bottom: 20px;
     }
-
-    .hero-subtitle {
-      font-size: clamp(18px, 2.4vw, 24px);
+    .hero-sub {
+      font-size: clamp(1.125rem, 2.2vw, 1.5rem);
       color: var(--text);
       max-width: 640px;
-      margin: 0 auto 44px;
+      margin: 0 auto 40px;
       font-weight: 400;
     }
-
     .hero-ctas {
       display: flex;
-      gap: 16px;
+      gap: 14px;
       justify-content: center;
       flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .hero-mini {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    .hero-social {
+      display: flex;
+      gap: 22px;
+      justify-content: center;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+    .hero-social a {
+      color: var(--text-dim);
+      padding: 6px 0;
+      border-bottom: 1px solid transparent;
+      transition: all 0.3s ease;
+    }
+    .hero-social a:hover {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
     }
 
+    /* ===== BUTTONS ===== */
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 16px 32px;
+      padding: 15px 28px;
       font-family: 'Inter', sans-serif;
-      font-size: 16px;
-      font-weight: 600;
+      font-size: 15px;
+      font-weight: 500;
       border-radius: 999px;
+      border: 1px solid transparent;
       cursor: pointer;
-      transition: all 0.3s ease;
-      border: 2px solid transparent;
+      transition: all 0.35s ease;
+      white-space: nowrap;
     }
-
     .btn-primary {
-      background: var(--accent);
+      background: var(--violet);
       color: #fff;
       box-shadow: 0 10px 30px rgba(149, 96, 232, 0.4);
     }
-
     .btn-primary:hover {
-      background: #A673F0;
+      background: var(--gold);
+      color: #1A0F2E;
       transform: translateY(-2px);
-      box-shadow: 0 14px 40px rgba(149, 96, 232, 0.55);
+      box-shadow: 0 14px 40px rgba(232, 199, 137, 0.35);
     }
-
     .btn-ghost {
       background: transparent;
       color: var(--gold);
       border-color: var(--gold);
     }
-
     .btn-ghost:hover {
       background: var(--gold-soft);
       transform: translateY(-2px);
-      box-shadow: 0 10px 30px rgba(232, 199, 137, 0.2);
     }
 
-    /* ===== SECTION COMMON ===== */
+    /* ===== SECTIONS ===== */
     section {
-      padding: 100px 0;
+      padding: 110px 0;
       position: relative;
     }
-
-    .section-title {
-      font-size: clamp(32px, 5vw, 52px);
-      margin-bottom: 16px;
+    .section-head {
+      max-width: 760px;
+      margin: 0 auto 64px;
       text-align: center;
     }
+    .section-head h2 {
+      margin-bottom: 16px;
+    }
+    .section-head p {
+      font-size: 17px;
+      color: var(--text-dim);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 6px 14px;
+      border: 1px solid var(--gold-soft);
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
 
-    .section-title .accent {
-      background: linear-gradient(135deg, var(--accent) 0%, var(--gold) 100%);
+    /* ===== CARDS GRID ===== */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+
+    .card {
+      padding: 32px 28px;
+      background: var(--bg-card);
+      border: 1px solid var(--line-strong);
+      border-radius: 18px;
+      transition: all 0.35s ease;
+      backdrop-filter: blur(10px);
+      height: 100%;
+    }
+    .card:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 50px rgba(232, 199, 137, 0.1);
+    }
+    .card-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--violet);
+      margin-bottom: 16px;
+      letter-spacing: 0.1em;
+    }
+    .card h3 { margin-bottom: 12px; }
+    .card p { font-size: 15px; line-height: 1.65; }
+    .card ul { list-style: none; margin-top: 10px; }
+    .card ul li {
+      padding-left: 22px;
+      position: relative;
+      color: var(--text-dim);
+      font-size: 15px;
+      margin-bottom: 10px;
+      line-height: 1.55;
+    }
+    .card ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 10px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    /* ===== MISSION & TEAM ===== */
+    .mission-quote {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      line-height: 1.3;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .mission-quote::before,
+    .mission-quote::after {
+      font-family: 'Fraunces', serif;
+      color: var(--violet);
+      opacity: 0.8;
+    }
+    .mission-quote::before { content: '«'; margin-right: 6px; }
+    .mission-quote::after { content: '»'; margin-left: 6px; }
+
+    .team-block {
+      margin-top: 80px;
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      max-width: 780px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 36px;
+      background: var(--bg-card);
+      border: 1px solid var(--line-strong);
+      border-radius: 24px;
+    }
+    .team-photo {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background:
+        linear-gradient(135deg, var(--violet-soft), var(--gold-soft)),
+        var(--bg-soft);
+      border: 1px solid var(--line-strong);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+      overflow: hidden;
+      position: relative;
+    }
+    .team-photo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 30%, rgba(232, 199, 137, 0.3), transparent 70%);
+    }
+    .team-photo span {
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 4px 20px rgba(232, 199, 137, 0.4));
+    }
+    .team-info h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.75rem;
+      margin-bottom: 6px;
+    }
+    .team-info p {
+      font-size: 15px;
+      color: var(--gold);
+    }
+
+    /* ===== LOCATIONS ===== */
+    .loc-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .loc-card::before {
+      content: attr(data-letter);
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      font-family: 'Fraunces', serif;
+      font-size: 140px;
+      color: var(--violet-soft);
+      line-height: 1;
+      pointer-events: none;
+      transition: color 0.35s ease;
+    }
+    .loc-card:hover::before { color: var(--gold-soft); }
+    .loc-card h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.75rem;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===== STAGES ===== */
+    .stages-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .stages-quote {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.5rem, 2.8vw, 2rem);
+      line-height: 1.35;
+      text-align: center;
+      margin-bottom: 40px;
+      color: var(--text);
+    }
+    .stages-quote-center { text-align: center; margin-bottom: 56px; }
+    .stages-list {
+      list-style: none;
+      counter-reset: step;
+      margin: 0 auto;
+      max-width: 720px;
+    }
+    .stages-list li {
+      counter-increment: step;
+      padding: 22px 24px 22px 74px;
+      position: relative;
+      border-top: 1px solid var(--line);
+      color: var(--text);
+      font-size: 16px;
+      transition: all 0.35s ease;
+    }
+    .stages-list li:last-child { border-bottom: 1px solid var(--line); }
+    .stages-list li::before {
+      content: counter(step, decimal-leading-zero);
+      position: absolute;
+      left: 24px;
+      top: 22px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+    }
+    .stages-list li:hover {
+      background: var(--violet-soft);
+      padding-left: 82px;
+    }
+
+    .stages-note {
+      max-width: 720px;
+      margin: 48px auto 0;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 16px;
+    }
+    .stages-cta-center {
+      text-align: center;
+      margin-top: 32px;
+    }
+
+    /* ===== SERVICES (2 big cards) ===== */
+    .svc-card {
+      padding: 44px 40px;
+      background: var(--bg-card);
+      border: 1px solid var(--line-strong);
+      border-radius: 24px;
+      transition: all 0.35s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .svc-card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 20px 50px rgba(232, 199, 137, 0.1);
+    }
+    .svc-card > h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 2rem;
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+    .svc-card > .svc-sub {
+      color: var(--gold);
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+    .svc-card > .svc-desc {
+      color: var(--text-dim);
+      font-size: 15px;
+      margin-bottom: 28px;
+      line-height: 1.65;
+    }
+    .svc-block { margin-bottom: 24px; }
+    .svc-block h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--violet);
+      margin-bottom: 14px;
+    }
+    .svc-block ul { list-style: none; }
+    .svc-block ul li {
+      padding: 8px 0 8px 22px;
+      position: relative;
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+    .svc-block ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 18px;
+      width: 10px;
+      height: 1px;
+      background: var(--gold);
+    }
+    .svc-note {
+      font-size: 13px;
+      color: var(--text-dim);
+      font-style: italic;
+      margin-bottom: 24px;
+    }
+    .svc-card .btn { align-self: flex-start; margin-top: auto; }
+
+    /* ===== METRICS ===== */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--line-strong);
+      border: 1px solid var(--line-strong);
+      border-radius: 24px;
+      overflow: hidden;
+    }
+    .metric {
+      padding: 44px 32px;
+      background: var(--bg);
+      text-align: center;
+      transition: background 0.35s ease;
+    }
+    .metric:hover { background: var(--bg-soft); }
+    .metric-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--violet) 0%, var(--gold) 100%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
       color: transparent;
+      margin-bottom: 10px;
+      line-height: 1;
     }
-
-    .section-lead {
-      text-align: center;
-      color: var(--muted);
-      font-size: 17px;
-      max-width: 560px;
-      margin: 0 auto 64px;
-    }
-
-    /* ===== SERVICES ===== */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .card {
-      padding: 40px 32px;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 20px;
-      transition: all 0.3s ease;
-      backdrop-filter: blur(10px);
-    }
-
-    .card:hover {
-      border-color: var(--card-border-hover);
-      transform: translateY(-4px);
-      box-shadow: 0 20px 50px rgba(232, 199, 137, 0.12);
-    }
-
-    .card-icon {
-      font-size: 40px;
-      margin-bottom: 20px;
-      display: block;
-    }
-
-    .card h3 {
-      font-size: 22px;
-      margin-bottom: 12px;
-      color: var(--text);
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    /* ===== ABOUT ===== */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 500px;
-      gap: 64px;
-      align-items: center;
-    }
-
-    .about-text h2 {
-      font-size: clamp(32px, 5vw, 48px);
-      margin-bottom: 24px;
-      text-align: left;
-    }
-
-    .about-text p {
-      color: var(--muted);
-      font-size: 17px;
-      margin-bottom: 18px;
-    }
-
-    .about-text p strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .about-image {
-      width: 100%;
-      height: 400px;
-      border-radius: 20px;
-      background:
-        linear-gradient(135deg, rgba(149, 96, 232, 0.25) 0%, rgba(232, 199, 137, 0.18) 100%),
-        var(--bg-soft);
-      border: 1px solid var(--card-border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 96px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .about-image::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 30% 30%, rgba(232, 199, 137, 0.25), transparent 60%);
-      pointer-events: none;
-    }
-
-    .about-image span {
-      position: relative;
-      z-index: 1;
-      filter: drop-shadow(0 4px 30px rgba(232, 199, 137, 0.4));
+    .metric-label {
+      color: var(--text-dim);
+      font-size: 14px;
+      line-height: 1.4;
     }
 
     /* ===== FOOTER ===== */
     .site-footer {
-      padding: 56px 0 40px;
-      border-top: 1px solid rgba(149, 96, 232, 0.15);
-      text-align: center;
+      padding: 80px 0 40px;
+      border-top: 1px solid var(--line);
+      background:
+        radial-gradient(600px 300px at 50% 0%, var(--violet-soft), transparent 70%),
+        var(--bg);
     }
-
-    .footer-links {
-      display: flex;
-      gap: 28px;
-      justify-content: center;
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-contacts h4 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.25rem;
+      color: var(--text);
       margin-bottom: 20px;
-      flex-wrap: wrap;
     }
-
-    .footer-links a {
-      color: var(--muted);
+    .footer-contacts p {
+      color: var(--text-dim);
       font-size: 15px;
-      transition: color 0.3s ease;
-    }
-
-    .footer-links a:hover {
-      color: var(--gold);
-    }
-
-    .footer-copy {
-      color: var(--muted);
-      font-size: 14px;
       margin-bottom: 8px;
+      line-height: 1.6;
     }
+    .footer-contacts a.phone {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text);
+      font-size: 17px;
+    }
+    .footer-contacts a.phone:hover { color: var(--gold); }
 
-    .footer-ai {
-      font-size: 12px;
-      color: var(--muted);
-      opacity: 0.6;
+    .footer-ctas {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
+    .footer-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 22px;
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      color: var(--text);
+      font-size: 15px;
+      transition: all 0.3s ease;
+    }
+    .footer-cta:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateX(4px);
+    }
+    .footer-cta .arrow { color: var(--violet); transition: color 0.3s ease; }
+    .footer-cta:hover .arrow { color: var(--gold); }
+
+    .footer-bottom {
+      padding-top: 32px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+    .footer-bottom .ai { opacity: 0.6; }
+
+    /* ===== FADE-IN ===== */
+    .fade {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade.visible { opacity: 1; transform: translateY(0); }
 
     /* ===== RESPONSIVE ===== */
-    @media (max-width: 960px) {
-      .about-grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
-      }
-
-      .about-text h2 {
-        text-align: center;
-      }
-
-      .about-image {
-        height: 320px;
-        max-width: 500px;
-        margin: 0 auto;
-      }
-
-      .services-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
+    @media (max-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
     }
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-phone { display: none; }
+      .burger { display: block; }
 
-    @media (max-width: 640px) {
-      .nav-links {
-        display: none;
-      }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
 
-      section {
-        padding: 72px 0;
-      }
-
-      .hero {
-        padding: 110px 0 60px;
-      }
-
-      .hero-ctas {
+      .team-block {
         flex-direction: column;
-        align-items: stretch;
-      }
-
-      .btn {
-        justify-content: center;
-      }
-
-      .card {
+        text-align: center;
         padding: 32px 24px;
+        gap: 24px;
       }
-    }
 
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    }
+    @media (max-width: 640px) {
+      section { padding: 72px 0; }
+      .hero { padding: 110px 0 50px; }
+      .hero-ctas { flex-direction: column; align-items: stretch; }
+      .btn { justify-content: center; }
+      .grid-4 { grid-template-columns: 1fr; }
+      .metrics-grid { grid-template-columns: 1fr; }
+      .svc-card { padding: 32px 24px; }
+      .stages-list li { padding: 20px 20px 20px 60px; font-size: 15px; }
+      .stages-list li::before { left: 20px; top: 20px; }
+      .stages-list li:hover { padding-left: 66px; }
+      .loc-card::before { font-size: 100px; }
+    }
     @media (max-width: 400px) {
-      .container {
-        padding: 0 20px;
-      }
+      .container { padding: 0 18px; }
+      .hero { padding: 100px 0 40px; }
+      .card { padding: 26px 22px; }
     }
   </style>
 </head>
 <body>
 
-  <header class="site-header">
-    <div class="container nav">
-      <a href="#" class="logo">
+  <!-- ===== NAV ===== -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="logo">
         <span class="logo-dot"></span>
         <span>HH FARO</span>
       </a>
       <nav class="nav-links">
-        <a href="#services">Услуги</a>
-        <a href="#about">О нас</a>
-        <a href="https://t.me/hhfaro" target="_blank" rel="noopener">Telegram</a>
+        <a href="#top">Главная</a>
+        <a href="#about">О проекте</a>
+        <a href="#realestate">Недвижимость</a>
+        <a href="#tools">Инструменты</a>
+        <a href="#services">Доп-услуги</a>
+        <a href="#answers">Ответы</a>
+        <a href="#contact">Контакты</a>
       </nav>
+      <a href="tel:+593968954358" class="nav-phone">+593 968 954 358</a>
+      <button class="burger" id="burger" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#top">Главная</a>
+      <a href="#about">О проекте</a>
+      <a href="#realestate">Недвижимость</a>
+      <a href="#tools">Инструменты</a>
+      <a href="#services">Доп-услуги</a>
+      <a href="#answers">Ответы</a>
+      <a href="#contact">Контакты</a>
+      <a href="tel:+593968954358" class="nav-phone">+593 968 954 358</a>
     </div>
   </header>
 
-  <main>
-    <!-- HERO -->
+  <main id="top">
+
+    <!-- ===== HERO ===== -->
     <section class="hero">
-      <div class="hero-inner">
-        <span class="hero-mini">🏮 Маяк для русскоязычных инвесторов в Латинской Америке</span>
-        <h1>HH FARO</h1>
-        <p class="hero-subtitle">Недвижимость в Эквадоре. Честно. Детально. Надёжно.</p>
+      <div class="container hero-inner">
+        <h1>Недвижимость<br>в Эквадоре</h1>
+        <p class="hero-sub">Сделка без рисков. ВНЖ под ключ.</p>
         <div class="hero-ctas">
-          <a href="https://t.me/hhfaro" class="btn btn-primary" target="_blank" rel="noopener">
-            Связаться в Telegram
+          <a href="https://www.hhfaro.com?popup=d9rzo" target="_blank" rel="noopener" class="btn btn-primary">
+            Получить Консультацию
             <span>→</span>
           </a>
-          <a href="#services" class="btn btn-ghost">
-            Посмотреть объекты
+          <a href="https://t.me/hhfaroec" target="_blank" rel="noopener" class="btn btn-ghost">
+            Обсудить задачу
+          </a>
+        </div>
+        <p class="hero-mini">🏮 Подбор объектов от $100 000, сопровождение сделки, легализация, ВНЖ, юридическая и бухгалтерская поддержка в Эквадоре.</p>
+        <div class="hero-social">
+          <a href="https://www.youtube.com/@VladVulkan" target="_blank" rel="noopener">YouTube Канал</a>
+          <a href="https://www.instagram.com/hh_faro" target="_blank" rel="noopener">Instagram Каталог</a>
+          <a href="https://t.me/vladvulkan" target="_blank" rel="noopener">Telegram Группа</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== О ПРОЕКТЕ ===== -->
+    <section id="about">
+      <div class="container">
+        <div class="section-head fade">
+          <span class="eyebrow">01 · Проект</span>
+          <h2>О проекте HH FARO</h2>
+          <p>Команда, которая ведёт сделку и легализацию на стороне клиента.</p>
+        </div>
+
+        <div class="grid-4 fade">
+          <article class="card">
+            <div class="card-num">01</div>
+            <h3>Кто мы</h3>
+            <p>HH FARO — команда, работающая с недвижимостью в Эквадоре: сопровождение сделок, а также помощь в легализации и получении ВНЖ и ПМЖ.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">02</div>
+            <h3>Где работаем</h3>
+            <p>Мы работаем по всей территории Эквадора, с фокусом на ключевые инвестиционные и жилые локации: Quito, Guayaquil, Cuenca и побережье.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">03</div>
+            <h3>Как мы работаем</h3>
+            <p>Мы сопровождаем сделки не как посредники, а как сторона, которая ведёт процесс на стороне клиента — от подбора объекта до оформления и дальнейшей работы с активом, координируя юридическое и бухгалтерское сопровождение через локальных партнёров.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">04</div>
+            <h3>Для кого</h3>
+            <ul>
+              <li><strong style="color: var(--text)">Инвесторы</strong> — рассматривают недвижимость как инструмент для размещения капитала</li>
+              <li><strong style="color: var(--text)">Покупатели</strong> — приобретают недвижимость для жизни и долгосрочного проживания</li>
+              <li><strong style="color: var(--text)">Релоканты</strong> — планируют переезд и закрепление в Эквадоре</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== МИССИЯ И КОМАНДА ===== -->
+    <section id="mission">
+      <div class="container">
+        <div class="section-head fade" style="margin-bottom: 48px;">
+          <span class="eyebrow">02 · Миссия</span>
+        </div>
+
+        <p class="mission-quote fade">Открываем рынок недвижимости Эквадора для русскоязычной аудитории и делаем его понятным и доступным для принятия решений.</p>
+
+        <div class="team-block fade">
+          <div class="team-photo"><span>🏮</span></div>
+          <div class="team-info">
+            <h3>Влад Вулкан</h3>
+            <p>Сооснователь HH FARO</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== НЕДВИЖИМОСТЬ ===== -->
+    <section id="realestate">
+      <div class="container">
+        <div class="section-head fade">
+          <span class="eyebrow">03 · Недвижимость</span>
+          <h2>Объекты, стратегии, локации</h2>
+          <p>Четыре типа активов, четыре стратегии входа и четыре ключевых города.</p>
+        </div>
+
+        <!-- Блок А: типы объектов -->
+        <h3 class="fade" style="text-align:center; font-family:'Fraunces',serif; font-size:1.5rem; color:var(--gold); margin-bottom: 32px;">4 типа объектов</h3>
+        <div class="grid-4 fade" style="margin-bottom: 72px;">
+          <article class="card">
+            <div class="card-num">A1</div>
+            <h3>Вторичная недвижимость</h3>
+            <p>Готовые объекты с понятным состоянием и возможностью быстрого входа.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">A2</div>
+            <h3>Земля и участки</h3>
+            <p>Участки под строительство, долгосрочное удержание или девелоперский интерес.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">A3</div>
+            <h3>Коммерческие объекты</h3>
+            <p>Помещения, офисы, склады, гостиничные и доходные форматы под бизнес и аренду.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">A4</div>
+            <h3>Новостройки от застройщиков</h3>
+            <p>Вход на раннем этапе с потенциалом роста стоимости и дальнейшей перепродажи или аренды.</p>
+          </article>
+        </div>
+
+        <!-- Блок Б: стратегии -->
+        <h3 class="fade" id="tools" style="text-align:center; font-family:'Fraunces',serif; font-size:1.5rem; color:var(--gold); margin-bottom: 32px;">4 стратегии</h3>
+        <div class="grid-4 fade" style="margin-bottom: 72px;">
+          <article class="card">
+            <div class="card-num">B1</div>
+            <h3>Перепродажа (flip)</h3>
+            <p>Вход на раннем этапе с последующей продажей после роста стоимости.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">B2</div>
+            <h3>Долгосрочное удержание</h3>
+            <p>Покупка активов с расчётом на рост стоимости и сохранение капитала.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">B3</div>
+            <h3>Покупка для жизни</h3>
+            <p>Недвижимость для проживания, переезда и закрепления в стране.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">B4</div>
+            <h3>Доход от аренды</h3>
+            <p>Покупка объектов под долгосрочную или краткосрочную аренду.</p>
+          </article>
+        </div>
+
+        <!-- Блок В: локации -->
+        <h3 class="fade" style="text-align:center; font-family:'Fraunces',serif; font-size:1.5rem; color:var(--gold); margin-bottom: 32px;">4 локации</h3>
+        <div class="grid-4 fade">
+          <article class="card loc-card" data-letter="Q">
+            <h3>Quito</h3>
+            <p>Столица и административный центр страны. Стабильный городской рынок, спрос на аренду, концентрация бизнеса и инфраструктуры.</p>
+          </article>
+          <article class="card loc-card" data-letter="G">
+            <h3>Guayaquil</h3>
+            <p>Крупнейший коммерческий и портовый город. Подходит для коммерческой недвижимости и объектов с доходной моделью.</p>
+          </article>
+          <article class="card loc-card" data-letter="M">
+            <h3>Manta</h3>
+            <p>Курортные и развивающиеся зоны. Подходят для гостиничных проектов, аренды и инвестиционных форматов с потенциалом роста.</p>
+          </article>
+          <article class="card loc-card" data-letter="C">
+            <h3>Cuenca</h3>
+            <p>Исторический город с высоким качеством жизни. Сильный сегмент для долгосрочного проживания и инвестиций в стабильные объекты.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== КЛЮЧЕВЫЕ ЭТАПЫ ===== -->
+    <section id="stages">
+      <div class="container stages-wrap">
+        <div class="section-head fade" style="margin-bottom: 40px;">
+          <span class="eyebrow">04 · Процесс</span>
+          <h2>Ключевые этапы работы</h2>
+        </div>
+
+        <p class="stages-quote fade stages-quote-center">«Сопровождаем покупку недвижимости в Эквадоре, обеспечивая понятный и контролируемый процесс сделки от выбора объекта до оформления.»</p>
+
+        <div class="stages-cta-center fade">
+          <a href="https://www.hhfaro.com?popup=d9rzo" target="_blank" rel="noopener" class="btn btn-primary">
+            Получить Консультацию
+            <span>→</span>
+          </a>
+        </div>
+
+        <ol class="stages-list fade" style="margin-top: 56px;">
+          <li>Определяем задачу и формат недвижимости</li>
+          <li>Подбираем и анализируем объекты</li>
+          <li>Проверяем условия и риски сделки</li>
+          <li>Сопровождаем оформление</li>
+          <li>Координируем юридическое и бухгалтерское сопровождение</li>
+          <li>Контролируем сделку до завершения и дальнейшей работы с объектом</li>
+          <li>ВНЖ через недвижимость (инвестиционная виза) если необходимо</li>
+        </ol>
+
+        <p class="stages-note fade"><strong style="color:var(--text);">Мы ведём сделку на стороне клиента</strong> и контролируем процесс на каждом этапе.</p>
+
+        <p class="stages-note fade">Работа выстраивается в зависимости от задачи клиента и формата взаимодействия. Сделка может быть реализована как дистанционно, так и при личном присутствии в Эквадоре. В обоих случаях мы сопровождаем процесс и контролируем ключевые этапы на стороне клиента.</p>
+
+        <div class="stages-cta-center fade">
+          <a href="https://t.me/hhfaroec" target="_blank" rel="noopener" class="btn btn-ghost">
+            Обсудить задачу
           </a>
         </div>
       </div>
     </section>
 
-    <!-- SERVICES -->
+    <!-- ===== ДОП-УСЛУГИ ===== -->
     <section id="services">
       <div class="container">
-        <h2 class="section-title">Что мы <span class="accent">делаем</span></h2>
-        <p class="section-lead">Три направления, которые закрывают полный цикл переезда в Эквадор.</p>
+        <div class="section-head fade">
+          <span class="eyebrow">05 · Доп-услуги</span>
+          <h2>Легализация и юридическое сопровождение</h2>
+          <p>Два направления, которые дополняют покупку недвижимости и закрывают задачи статуса и правовой структуры.</p>
+        </div>
 
-        <div class="services-grid">
-          <article class="card">
-            <span class="card-icon">🏠</span>
-            <h3>Покупка недвижимости</h3>
-            <p>От выбора района до передачи ключей. Юридическая чистота, переговоры, сопровождение сделки.</p>
-          </article>
+        <div class="grid-2 fade">
+          <!-- Карточка 1: Легализация и ВНЖ -->
+          <div class="svc-card">
+            <h3>Легализация и ВНЖ</h3>
+            <p class="svc-sub">Получение статуса проживания в Эквадоре через понятный и структурированный процесс</p>
+            <p class="svc-desc">Легализация — это направление, в рамках которого мы помогаем клиенту разобраться в возможностях получения статуса проживания в Эквадоре и выстроить правильный маршрут действий.</p>
 
-          <article class="card">
-            <span class="card-icon">📋</span>
-            <h3>ВНЖ Эквадора</h3>
-            <p>Инвесторская виза за 60 дней. Подготовка документов, апостили, подача через адвоката.</p>
-          </article>
+            <div class="svc-block">
+              <h4>Что разбираем на консультации</h4>
+              <ul>
+                <li>Доступные типы виз и основания</li>
+                <li>Требования к документам</li>
+                <li>Сроки и этапы получения</li>
+                <li>Выбор оптимальной категории визы</li>
+                <li>Риски и типовые ошибки</li>
+              </ul>
+            </div>
 
-          <article class="card">
-            <span class="card-icon">✈️</span>
-            <h3>Релокация под ключ</h3>
-            <p>Семья, школа, банк, страховка. Встречаем в аэропорту и ведём до полной адаптации.</p>
-          </article>
+            <div class="svc-block">
+              <h4>После консультации</h4>
+              <ul>
+                <li>Фиксируется выбранный тип визы</li>
+                <li>Подписывается договор</li>
+                <li>Формируется пакет документов</li>
+                <li>Начинается сопровождение процесса подачи</li>
+                <li>Осуществляется контроль рассмотрения</li>
+              </ul>
+            </div>
+
+            <div class="svc-block">
+              <h4>Стоимость</h4>
+              <ul>
+                <li><strong style="color:var(--text);">Сопровождение:</strong> от $1,200 за заявителя</li>
+                <li><strong style="color:var(--text);">+Зависимое лицо:</strong> +$450 для мужа/жены и совершеннолетних детей, +$250 для несовершеннолетних</li>
+                <li>50% при начале работы / 50% после завершения</li>
+                <li>Госпошлины: ~$320 заявитель, ~$250 зависимое лицо</li>
+                <li>Переводы и легализация документов: от $150–400</li>
+                <li><strong style="color:var(--text);">Консультация</strong> — $100 (1 час)</li>
+              </ul>
+            </div>
+
+            <a href="https://www.hhfaro.com?popup=d9rzo" target="_blank" rel="noopener" class="btn btn-primary">Получить консультацию →</a>
+          </div>
+
+          <!-- Карточка 2: Юр. и бух. сопровождение -->
+          <div class="svc-card">
+            <h3>Юридическое и бухгалтерское сопровождение</h3>
+            <p class="svc-sub">Разбор правовых, финансовых и налоговых вопросов в Эквадоре</p>
+            <p class="svc-desc">Юридическое и бухгалтерское сопровождение — это единое направление, в рамках которого мы помогаем клиенту разобраться в правовых и финансовых вопросах, выстроить корректную структуру работы и определить оптимальный порядок действий в Эквадоре.</p>
+
+            <div class="svc-block">
+              <h4>Что разбираем на консультации</h4>
+              <ul>
+                <li>Правовые вопросы и оформление документов</li>
+                <li>Структура сделок и договоров</li>
+                <li>Налоговые обязательства и расчёты</li>
+                <li>Финансовые вопросы и расходы</li>
+                <li>Открытие банковских и бизнес-счетов</li>
+                <li>Взаимодействие с государственными органами</li>
+              </ul>
+            </div>
+
+            <div class="svc-block">
+              <h4>Что включает сопровождение</h4>
+              <ul>
+                <li>Подготовка и проверка документов</li>
+                <li>Сопровождение сделок у нотариуса</li>
+                <li>Открытие компании и открытие счёта</li>
+                <li>Взаимодействие с государственными органами</li>
+                <li>Сопровождение по текущим вопросам</li>
+              </ul>
+            </div>
+
+            <div class="svc-block">
+              <h4>Стоимость</h4>
+              <ul>
+                <li><strong style="color:var(--text);">Консультация</strong> — $100 (1 час)</li>
+                <li>Дальнейшее сопровождение обсуждается отдельно</li>
+              </ul>
+            </div>
+
+            <p class="svc-note">Работа ведётся через лицензированных юристов и профильных бухгалтеров в Эквадоре</p>
+
+            <a href="https://www.hhfaro.com?popup=d9rzo" target="_blank" rel="noopener" class="btn btn-primary">Получить консультацию →</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ABOUT -->
-    <section id="about">
+    <!-- ===== ЭКВАДОР В ЦИФРАХ ===== -->
+    <section id="answers">
       <div class="container">
-        <div class="about-grid">
-          <div class="about-text">
-            <h2>Почему <span class="accent" style="background: linear-gradient(135deg, var(--accent) 0%, var(--gold) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">HH FARO</span></h2>
-            <p>Мы <strong>местные</strong> — живём в Куэнке и знаем Эквадор не по интернету, а по земле: какие районы растут, где завышены цены, каких продавцов лучше обходить.</p>
-            <p>Говорим на <strong>трёх языках</strong> — русский, испанский, английский. Вы получаете реальную коммуникацию с нотариусами, банками и муниципалитетом без потерь в переводе.</p>
-            <p>Даём <strong>честную картину рынка</strong> — с цифрами, рисками и альтернативами. Без маркетинговых сказок про «рай на берегу».</p>
+        <div class="section-head fade">
+          <span class="eyebrow">06 · Рынок</span>
+          <h2>Эквадор в цифрах</h2>
+          <p>Ключевые параметры рынка и экономики, актуальные на 2026 год.</p>
+        </div>
+
+        <div class="metrics-grid fade">
+          <div class="metric">
+            <div class="metric-value">6–8%</div>
+            <div class="metric-label">Средняя доходность аренды жилья</div>
           </div>
-          <div class="about-image">
-            <span>🏮</span>
+          <div class="metric">
+            <div class="metric-value">1$ США</div>
+            <div class="metric-label">Валюта страны с 2020 года</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value">от $48 200</div>
+            <div class="metric-label">Инвестиционная виза</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value">1,8–2,0%</div>
+            <div class="metric-label">Рост экономики в 2026</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value">1,36 млн</div>
+            <div class="metric-label">Иностранных туристов в 2025</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value">2,8%</div>
+            <div class="metric-label">Низкая инфляция (прогноз 2026)</div>
           </div>
         </div>
       </div>
     </section>
+
   </main>
 
-  <footer class="site-footer">
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer" id="contact">
     <div class="container">
-      <div class="footer-links">
-        <a href="https://t.me/hhfaro" target="_blank" rel="noopener">Telegram</a>
-        <a href="https://instagram.com/hhfaro" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://hhfaro.com" target="_blank" rel="noopener">hhfaro.com</a>
+      <div class="footer-grid">
+        <div class="footer-contacts">
+          <h4>Контакты</h4>
+          <p>Ecuador, Cuenca,<br>Curazao s/n entre Calle de retorno y Guantanamo</p>
+          <p><a href="tel:+593968954358" class="phone">+593 968 954 358</a></p>
+        </div>
+        <div class="footer-ctas">
+          <a href="https://www.hhfaro.com?popup=d9rzo" target="_blank" rel="noopener" class="footer-cta">
+            <span>Получить Консультацию</span>
+            <span class="arrow">→</span>
+          </a>
+          <a href="https://t.me/hhfaroec" target="_blank" rel="noopener" class="footer-cta">
+            <span>Обсудить задачу (Telegram)</span>
+            <span class="arrow">→</span>
+          </a>
+          <a href="https://www.instagram.com/hh_faro" target="_blank" rel="noopener" class="footer-cta">
+            <span>Instagram Каталог</span>
+            <span class="arrow">→</span>
+          </a>
+          <a href="https://t.me/vladvulkan" target="_blank" rel="noopener" class="footer-cta">
+            <span>Telegram Группа</span>
+            <span class="arrow">→</span>
+          </a>
+          <a href="https://www.youtube.com/@VladVulkan" target="_blank" rel="noopener" class="footer-cta">
+            <span>YouTube Канал</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
       </div>
-      <p class="footer-copy">© 2026 HH FARO · Куэнка, Эквадор</p>
-      <p class="footer-ai">Сайт собран с AI-ассистентом Claude</p>
+
+      <div class="footer-bottom">
+        <span>© 2026 HH FARO. Все права защищены.</span>
+        <span class="ai">Сайт собран на Cloudflare Pages с AI-ассистентом Claude.</span>
+      </div>
     </div>
   </footer>
+
+  <script>
+    // Mobile menu
+    const burger = document.getElementById('burger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    burger.addEventListener('click', () => {
+      burger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        burger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+      });
+    });
+
+    // Fade-in on scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade').forEach(el => io.observe(el));
+  </script>
 
 </body>
 </html>
