@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hello Anatoly — HH FARO</title>
+  <style>
+    :root {
+      --accent: #8A4DE8;
+      --accent-soft: rgba(138, 77, 232, 0.18);
+      --bg: #0B0B10;
+      --bg-2: #12121A;
+      --text: #F5F5F7;
+      --muted: #A1A1B3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 70% -10%, var(--accent-soft), transparent 60%),
+                  radial-gradient(800px 500px at 10% 110%, rgba(138, 77, 232, 0.10), transparent 60%),
+                  var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .wrapper {
+      position: relative;
+      max-width: 760px;
+      width: 100%;
+      text-align: center;
+      padding: 56px 40px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0));
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 24px;
+      backdrop-filter: blur(6px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .brand .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 18px var(--accent);
+    }
+
+    h1 {
+      font-size: clamp(44px, 7vw, 84px);
+      line-height: 1.05;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+
+    h1 .accent {
+      background: linear-gradient(135deg, #B98BFF 0%, var(--accent) 60%, #6A34C8 100%);
+      -webkit-background-clip: text;
+              background-clip: text;
+      -webkit-text-fill-color: transparent;
+              color: transparent;
+    }
+
+    .subtitle {
+      font-size: clamp(16px, 2vw, 20px);
+      color: var(--muted);
+      margin-bottom: 40px;
+      font-weight: 400;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 32px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+      background: var(--accent);
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+      box-shadow: 0 10px 30px rgba(138, 77, 232, 0.35);
+    }
+
+    .cta:hover {
+      transform: translateY(-1px);
+      background: #9A63EC;
+      box-shadow: 0 14px 36px rgba(138, 77, 232, 0.5);
+    }
+
+    .cta:active {
+      transform: translateY(0);
+    }
+
+    .cta .arrow {
+      transition: transform 0.2s ease;
+    }
+
+    .cta:hover .arrow {
+      transform: translateX(3px);
+    }
+
+    .footer {
+      margin-top: 36px;
+      font-size: 13px;
+      color: var(--muted);
+      opacity: 0.8;
+    }
+
+    @media (max-width: 560px) {
+      .wrapper {
+        padding: 40px 24px;
+        border-radius: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrapper">
+    <div class="brand">
+      <span class="dot"></span>
+      <span>HH FARO</span>
+    </div>
+
+    <h1>Hello, <span class="accent">Anatoly</span></h1>
+    <p class="subtitle">Недвижимость в Эквадоре</p>
+
+    <a href="mailto:hhcreativelab@gmail.com" class="cta">
+      Связаться
+      <span class="arrow">→</span>
+    </a>
+
+    <div class="footer">© HH FARO</div>
+  </main>
+</body>
+</html>
